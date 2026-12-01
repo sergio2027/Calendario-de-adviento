@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#E6D9F7" />
+  <title>Calendario de Adviento · 31 Días</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Nieve sutil de fondo -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Brillos decorativos -->
+  <div class="aurora-bg" aria-hidden="true"></div>
+
+  <!-- Alerta de seguridad romántica al abrir la página -->
+  <div id="security-alert" class="security-alert-backdrop" role="alertdialog" aria-modal="true" aria-labelledby="security-alert-title">
+    <div class="security-alert-card">
+      <div class="security-badge">⚠️ Alerta de seguridad</div>
+      <h2 id="security-alert-title" class="security-title">Aviso importante</h2>
+      <p class="security-text">
+        Esta página está hecha con mucho amor y al transcurrir del tiempo irá mejorando para ti.
+      </p>
+      <p class="security-sign">Con amor, Tu eterno enamorado 💜</p>
+      <button id="security-accept-btn" class="security-btn" type="button">
+        Entrar con amor ✨
+      </button>
+    </div>
+  </div>
+
+  <!-- Portada de libro mágico al abrir -->
+  <div id="book-overlay" class="book-overlay" role="dialog" aria-modal="true" aria-label="Portada del libro de adviento">
+    <div class="book-stage">
+      <div id="book-cover" class="book-cover">
+        <div class="book-spine" aria-hidden="true"></div>
+        <div class="book-lights" aria-hidden="true">
+          <span class="bulb b-red"></span>
+          <span class="bulb b-gold"></span>
+          <span class="bulb b-lilac"></span>
+          <span class="bulb b-ice"></span>
+          <span class="bulb b-red"></span>
+          <span class="bulb b-gold"></span>
+          <span class="bulb b-lilac"></span>
+        </div>
+        <div class="book-inner-frame">
+          <div class="book-crest">❄️📖✨</div>
+          <p class="book-kicker">Edición Diciembre · 31 Días</p>
+          <h2 class="book-title">Calendario de Adviento</h2>
+          <p class="book-dedication">Para mi hermosa Dania Sandrith Jimenez Villegas, de Sergio Alfonso</p>
+          <button id="open-book-btn" class="book-open-btn" type="button">
+            Abrir calendario ✨
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Guirnalda de luces navideñas -->
+    <div class="lights-garland" aria-hidden="true">
+      <span class="bulb b-red"></span>
+      <span class="bulb b-gold"></span>
+      <span class="bulb b-lilac"></span>
+      <span class="bulb b-ice"></span>
+      <span class="bulb b-red"></span>
+      <span class="bulb b-gold"></span>
+      <span class="bulb b-lilac"></span>
+      <span class="bulb b-ice"></span>
+      <span class="bulb b-red"></span>
+      <span class="bulb b-gold"></span>
+    </div>
+
+    <header class="hero-header">
+      <img src="assets/ornament-corner.svg" alt="" class="header-deco deco-left" aria-hidden="true" />
+      <img src="assets/snowflake-crystal.svg" alt="" class="header-deco deco-right" aria-hidden="true" />
+      <div class="hero-badge">❄️ Edición Especial · Diciembre</div>
+      <h1 class="hero-title">Calendario de Adviento</h1>
+      <p class="hero-subtitle">
+        31 días de magia invernal, recuerdos y sorpresas pensadas para ti ✨
+      </p>
+
+      <div class="progress-card">
+        <div class="progress-info">
+          <span id="progress-text">0 de 31 días abiertos</span>
+          <span id="current-date-label" class="date-pill"></span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="31" aria-valuenow="0">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="admin-badge" class="admin-badge" hidden>
+        🔧 Vista de administrador activa
+      </div>
+    </header>
+
+    <main>
+      <section class="calendar-grid" id="calendar-grid" aria-label="Calendario de Adviento de 31 días">
+        <!-- Generado dinámicamente por app.js -->
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p class="footer-dedication">Para mi hermosa <strong>Dania Sandrith Jimenez Villegas</strong></p>
+      <p class="footer-author">De Sergio Alfonso ❤️❄️</p>
+    </footer>
+  </div>
+
+  <!-- Modal de sorpresa del día -->
+  <div id="day-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card" id="modal-card">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Cerrar ventana">✕</button>
+
+      <div class="modal-header-deco">
+        <span id="modal-day-badge" class="modal-day-badge">Día 1</span>
+        <span id="modal-category-badge" class="modal-category-badge">Carta</span>
+      </div>
+
+      <div id="modal-icon" class="modal-icon" aria-hidden="true">❄️</div>
+      <h2 id="modal-title" class="modal-title">Título del día</h2>
+
+      <div id="modal-video-wrap" class="modal-video-wrap" hidden>
+        <iframe
+          id="modal-video"
+          src=""
+          title="Video especial"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+        <a
+          id="modal-video-card"
+          class="video-thumb-card"
+          href="https://youtu.be/mkubSfTlgM4?si=UMdv9EZEz94kx7yr"
+          target="_blank"
+          rel="noopener noreferrer"
+          hidden
+        >
+          <img id="modal-video-thumb" src="" alt="Vista previa del video de Navidad" />
+          <span class="video-play-pill">▶️ Reproducir video en YouTube</span>
+        </a>
+        <a
+          id="modal-video-fallback"
+          class="video-fallback-link"
+          href="https://youtu.be/mkubSfTlgM4?si=UMdv9EZEz94kx7yr"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          ¿No reproduce aquí? Ver video en YouTube ▶️
+        </a>
+      </div>
+
+      <p id="modal-message" class="modal-message"></p>
+
+      <div id="modal-countdown" class="countdown-box" hidden>
+        <div id="countdown-label" class="countdown-label">⏳ Tiempo restante</div>
+        <div id="countdown-grid" class="countdown-grid">
+          <div class="cd-unit"><span id="cd-days">00</span><small>Días</small></div>
+          <div class="cd-unit"><span id="cd-hours">00</span><small>Horas</small></div>
+          <div class="cd-unit"><span id="cd-mins">00</span><small>Min</small></div>
+          <div class="cd-unit"><span id="cd-secs">00</span><small>Seg</small></div>
+        </div>
+        <p id="countdown-expired" class="countdown-expired" hidden>
+          ⏰ ¡Plazo cumplido! Penitencia activada por su hermosa novia 😌⚖️
+        </p>
+      </div>
+
+      <div id="modal-activity-box" class="modal-activity-box">
+        <div class="activity-label">✨ Sorpresa / Plan de hoy</div>
+        <p id="modal-activity" class="modal-activity"></p>
+      </div>
+
+      <div class="modal-actions">
+        <button id="modal-complete-btn" class="primary-btn" type="button">
+          Marcar como vivido 💜
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor de destellos para días vibrantes (24 y 31) -->
+  <div id="sparkle-burst" class="sparkle-burst" aria-hidden="true"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
